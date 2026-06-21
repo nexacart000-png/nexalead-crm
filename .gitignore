@@ -1,0 +1,13 @@
+.next
+node_modules
+node_modules.partial
+node_modules.npm-failed
+.npm-cache
+.npm-cache.partial
+.pnpm-store
+.netlify
+out
+.env*.local
+npm-debug.log*
+*.log
+*.tsbuildinfo
