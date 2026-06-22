@@ -1,7 +1,10 @@
+"use client";
+
 import { PageHeader } from "@/components/chrome";
-import { supabase } from "@/lib/supabase";
+import { useCrm } from "@/components/crm-store";
 
 export default function SettingsPage() {
+  const { connected } = useCrm();
   return (
     <>
       <PageHeader title="Settings" eyebrow="Business and lead capture" />
@@ -18,7 +21,7 @@ export default function SettingsPage() {
 
         <section className="panel p-5">
           <h2 className="font-semibold">Supabase database</h2>
-          <p className="mt-3 text-sm text-slate-600">{supabase ? "Supabase environment variables are configured." : "Add the Supabase URL and anon key to .env.local to enable live records."}</p>
+          <p className="mt-3 text-sm text-slate-600">{connected ? "Supabase is securely connected and live records are syncing." : "Local mode is active until the secure Supabase connection is configured."}</p>
           <div className="mt-4 rounded-lg bg-road p-4 text-sm text-slate-600">The schema includes customers, leads, follow-ups, message history, quotations, bookings, vehicles, drivers, payments, templates and activity logs.</div>
         </section>
 

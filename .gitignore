@@ -6,6 +6,7 @@ node_modules.npm-failed
 .npm-cache.partial
 .pnpm-store
 .netlify
+supabase/.temp
 out
 .env*.local
 npm-debug.log*

@@ -4,9 +4,10 @@
 
 Create a Supabase project for **Sonu Motors CRM** and provide these values in `.env.local`:
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY` (server-side automation only; never expose it in the browser)
+- `SUPABASE_URL` (server-side only)
+- `SUPABASE_SERVICE_ROLE_KEY` (server-side only; never expose it in the browser)
+- `SESSION_SECRET` (long random value used to sign admin sessions)
+- `LEAD_INGEST_SECRET` (sent only by trusted lead sources in the `x-lead-ingest-key` header)
 - `NEXT_PUBLIC_GOOGLE_REVIEW_URL`
 
 Run `supabase/schema.sql` in the Supabase SQL editor. Enable email/password login for staff and create at least one owner account.

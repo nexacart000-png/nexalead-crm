@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createSessionToken, sessionMaxAge } from "@/lib/session";
 
 export async function POST(request: Request) {
   const data = await request.formData();
@@ -12,6 +13,6 @@ export async function POST(request: Request) {
   }
 
   const response = NextResponse.redirect(new URL("/", request.url), 303);
-  response.cookies.set("nexalead_session", "admin", { httpOnly: true, sameSite: "lax", secure: new URL(request.url).protocol === "https:", maxAge: 60 * 60 * 12, path: "/" });
+  response.cookies.set("nexalead_session", await createSessionToken(), { httpOnly: true, sameSite: "lax", secure: new URL(request.url).protocol === "https:", maxAge: sessionMaxAge, path: "/" });
   return response;
 }
